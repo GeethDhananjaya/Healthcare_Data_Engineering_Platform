@@ -70,32 +70,7 @@ React Dashboard (Charts & Tables)
 
 ---
 
-## 📂 Project Structure
 
-```
-Healthcare_Data_Engineering_Platform
-│
-├── backend
-│   ├── api
-│   ├── database
-│   ├── models
-│   └── main.py
-│
-├── frontend
-│   ├── src
-│   │   └── App.jsx
-│   ├── package.json
-│   └── vite.config.js
-│
-├── pipelines
-│   └── pipeline.py
-│
-├── screenshots
-│
-└── README.md
-```
-
----
 
 ## ⚙️ Installation Guide
 
