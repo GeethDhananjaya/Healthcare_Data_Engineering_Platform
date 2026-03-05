@@ -224,7 +224,7 @@ Planned improvements:
 
 **Geeth Isuru**
 
-Software Engineering & Data Engineering Student
+ Data Engineering Student
 
 GitHub:  
 https://github.com/GeethDhananjaya
