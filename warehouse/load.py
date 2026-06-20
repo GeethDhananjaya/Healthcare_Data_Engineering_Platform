@@ -1,50 +1,82 @@
 import os
 import pandas as pd
-from sqlalchemy import create_engine
 from dotenv import load_dotenv
-from urllib.parse import quote_plus
+from pymongo import MongoClient
 
 # Load environment variables
 load_dotenv()
 
-DB_USER = os.getenv("DB_USER")
-DB_PASSWORD = os.getenv("DB_PASSWORD")
-DB_HOST = os.getenv("DB_HOST")
-DB_PORT = os.getenv("DB_PORT")
-DB_NAME = os.getenv("DB_NAME")
+MONGO_URI = os.getenv("MONGO_URI")
+if not MONGO_URI:
+    raise ValueError("❌ MONGO_URI not found in environment. Please check your .env file.")
 
-# Encode password to handle special characters like @
-ENC_PASSWORD = quote_plus(DB_PASSWORD)
+# Check for default placeholders
+if "<db_password>" in MONGO_URI or "<hostname>" in MONGO_URI:
+    raise ValueError(
+        "❌ MONGO_URI contains default placeholders ('<db_password>' or '<hostname>'). "
+        "Please update your .env file with your actual MongoDB credentials."
+    )
 
-DATABASE_URL = (
-    f"postgresql+psycopg2://{DB_USER}:{ENC_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}"
-)
-
-engine = create_engine(DATABASE_URL)
+try:
+    client = MongoClient(MONGO_URI)
+    try:
+        db = client.get_default_database()
+        if db is None:
+            db = client["healthcare_dw"]
+    except Exception:
+        db = client["healthcare_dw"]
+except Exception as e:
+    raise RuntimeError(f"❌ Failed to initialize MongoDB Client: {e}")
 
 PROCESSED_DIR = os.path.join("data", "processed")
 
 
-def load_table(file_name, table_name):
+def load_table(file_name, collection_name):
     path = os.path.join(PROCESSED_DIR, file_name)
 
     if not os.path.exists(path):
         raise FileNotFoundError(f"Processed file not found: {path}")
 
     df = pd.read_csv(path)
-    df.to_sql(table_name, engine, if_exists="replace", index=False)
 
-    print(f"✅ Loaded {file_name} → {table_name}")
+    # Convert date / timestamp columns to actual datetime objects
+    if "date" in df.columns:
+        df["date"] = pd.to_datetime(df["date"])
+    if "expiry_date" in df.columns:
+        df["expiry_date"] = pd.to_datetime(df["expiry_date"])
+    if "delivery_date" in df.columns:
+        df["delivery_date"] = pd.to_datetime(df["delivery_date"])
+
+    records = df.to_dict(orient="records")
+
+    cleaned_records = []
+    for r in records:
+        cleaned_r = {}
+        for k, v in r.items():
+            if isinstance(v, pd.Timestamp):
+                cleaned_r[k] = v.to_pydatetime()
+            elif pd.isna(v):
+                cleaned_r[k] = None
+            else:
+                cleaned_r[k] = v
+        cleaned_records.append(cleaned_r)
+
+    collection = db[collection_name]
+    collection.delete_many({})
+    if cleaned_records:
+        collection.insert_many(cleaned_records)
+
+    print(f"✅ Loaded {file_name} → Collection: {collection_name} | Count: {len(cleaned_records)}")
 
 
 def run():
-    print("📦 Loading data into PostgreSQL...\n")
+    print("📦 Loading data into MongoDB...\n")
 
     load_table("sales_clean.csv", "fact_sales")
     load_table("inventory_clean.csv", "dim_inventory")
     load_table("deliveries_clean.csv", "fact_deliveries")
 
-    print("\n Data successfully loaded into warehouse!")
+    print("\n Data successfully loaded into MongoDB!")
 
 
 if __name__ == "__main__":

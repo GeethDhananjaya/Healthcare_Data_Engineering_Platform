@@ -164,7 +164,7 @@ export default function App() {
         .shell{
           display:grid;
           grid-template-columns: 1fr 360px;
-          gap:18px;
+          gap:28px;
           align-items:start;
           padding:18px;
           max-width:1400px;
@@ -179,20 +179,43 @@ export default function App() {
         .grid2{
           display:grid;
           grid-template-columns:1fr 1fr;
-          gap:16px;
+          gap:20px;
           margin-top:16px;
         }
         .formGrid{
           display:grid;
-          grid-template-columns:repeat(3, minmax(0,1fr));
-          gap:14px;
+          grid-template-columns:repeat(2, minmax(0,1fr));
+          gap:20px 32px;
+        }
+        
+        /* Premium responsive form layout */
+        .col-span-2 { grid-column: span 2; }
+        
+        .formInput {
+          width: 100%;
+          padding: 8px 12px;
+          border-radius: 6px;
+          border: 1px solid #cbd5e1;
+          background: #f8fafc;
+          outline: none;
+          font-weight: 500;
+          font-size: 13px;
+          color: #0f172a;
+          box-shadow: inset 0 1px 2px rgba(15,23,42,0.03);
+          transition: all 0.2s ease;
+        }
+        .formInput:focus {
+          border-color: #0f766e;
+          background: #ffffff;
+          box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
         }
 
         @media (max-width: 1100px){
           .shell{ grid-template-columns:1fr; }
           .sidebar{ position:relative; top:auto; }
           .grid2{ grid-template-columns:1fr; }
-          .formGrid{ grid-template-columns:1fr; }
+          .formGrid{ grid-template-columns:1fr; gap:14px; }
+          .col-span-2 { grid-column: span 1; }
         }
       `}</style>
 
@@ -247,68 +270,78 @@ export default function App() {
             </div>
 
             <form onSubmit={handleSubmit} className="formGrid">
-              <Field label="Date">
-                <input
-                  type="date"
-                  value={form.date}
-                  onChange={(e) => setForm({ ...form, date: e.target.value })}
-                  required
-                  style={styles.input}
-                />
-              </Field>
+              <div className="col-span-2">
+                <Field label="Medicine Name">
+                  <input
+                    placeholder="e.g., Amoxicillin"
+                    value={form.medicine_name}
+                    onChange={(e) =>
+                      setForm({ ...form, medicine_name: e.target.value })
+                    }
+                    required
+                    className="formInput"
+                  />
+                </Field>
+              </div>
 
-              <Field label="Medicine Name">
-                <input
-                  placeholder="e.g., Amoxicillin"
-                  value={form.medicine_name}
-                  onChange={(e) =>
-                    setForm({ ...form, medicine_name: e.target.value })
-                  }
-                  required
-                  style={styles.input}
-                />
-              </Field>
+              <div>
+                <Field label="Date">
+                  <input
+                    type="date"
+                    value={form.date}
+                    onChange={(e) => setForm({ ...form, date: e.target.value })}
+                    required
+                    className="formInput"
+                  />
+                </Field>
+              </div>
 
-              <Field label="Quantity">
-                <input
-                  type="number"
-                  placeholder="0"
-                  min="1"
-                  value={form.quantity}
-                  onChange={(e) => setForm({ ...form, quantity: e.target.value })}
-                  required
-                  style={styles.input}
-                />
-              </Field>
+              <div>
+                <Field label="Pharmacy ID">
+                  <input
+                    placeholder="e.g., P004"
+                    value={form.pharmacy_id}
+                    onChange={(e) =>
+                      setForm({ ...form, pharmacy_id: e.target.value })
+                    }
+                    required
+                    className="formInput"
+                  />
+                </Field>
+              </div>
 
-              <Field label="Price ($)">
-                <input
-                  type="number"
-                  step="0.01"
-                  placeholder="0.00"
-                  min="0"
-                  value={form.price}
-                  onChange={(e) => setForm({ ...form, price: e.target.value })}
-                  required
-                  style={styles.input}
-                />
-              </Field>
+              <div>
+                <Field label="Quantity">
+                  <input
+                    type="number"
+                    placeholder="0"
+                    min="1"
+                    value={form.quantity}
+                    onChange={(e) => setForm({ ...form, quantity: e.target.value })}
+                    required
+                    className="formInput"
+                  />
+                </Field>
+              </div>
 
-              <Field label="Pharmacy ID">
-                <input
-                  placeholder="e.g., P004"
-                  value={form.pharmacy_id}
-                  onChange={(e) =>
-                    setForm({ ...form, pharmacy_id: e.target.value })
-                  }
-                  required
-                  style={styles.input}
-                />
-              </Field>
+              <div>
+                <Field label="Price ($)">
+                  <input
+                    type="number"
+                    step="0.01"
+                    placeholder="0.00"
+                    min="0"
+                    value={form.price}
+                    onChange={(e) => setForm({ ...form, price: e.target.value })}
+                    required
+                    className="formInput"
+                  />
+                </Field>
+              </div>
 
-              <div style={styles.formButtonWrap}>
-                <button type="submit" style={styles.primaryBtn}>
-                  <span style={{ fontSize: 18, marginRight: 8 }}>＋</span> Add Sale
+              <div className="col-span-2" style={{ display: "flex", justifyContent: "flex-end", marginTop: 4 }}>
+                <button type="submit" style={{ ...styles.primaryBtn, width: "auto", minWidth: 160 }}>
+                  <span style={{ fontSize: 16, marginRight: 6 }}>＋</span> Add Sale
                 </button>
               </div>
             </form>
@@ -519,7 +552,7 @@ function MiniTable({ data, field }) {
 const styles = {
   page: {
     minHeight: "100vh",
-    fontFamily: "Segoe UI, system-ui, -apple-system, Arial",
+    fontFamily: "Inter, system-ui, -apple-system, sans-serif",
     color: "#0f172a",
     position: "relative",
   },
@@ -538,16 +571,16 @@ const styles = {
     position: "absolute",
     inset: 0,
     background:
-      "linear-gradient(135deg, rgba(240,250,255,0.88), rgba(235,255,246,0.82))",
+      "linear-gradient(135deg, rgba(240,250,255,0.85), rgba(235,255,246,0.80))",
   },
 
   main: {
-    background: "rgba(255,255,255,0.82)",
-    border: "1px solid rgba(15,23,42,0.08)",
-    borderRadius: 24,
-    padding: 20,
-    boxShadow: "0 18px 60px rgba(0,0,0,0.10)",
-    backdropFilter: "blur(3px)",
+    background: "rgba(255,255,255,0.85)",
+    border: "1px solid rgba(15,23,42,0.06)",
+    borderRadius: 16,
+    padding: 16,
+    boxShadow: "0 10px 40px rgba(0,0,0,0.06)",
+    backdropFilter: "blur(4px)",
     minHeight: "calc(100vh - 36px)",
   },
 
@@ -556,274 +589,290 @@ const styles = {
     alignItems: "center",
     justifyContent: "space-between",
     gap: 12,
-    padding: "6px 4px 18px 4px",
+    padding: "4px 4px 12px 4px",
   },
-  brand: { display: "flex", alignItems: "center", gap: 14 },
+  brand: { display: "flex", alignItems: "center", gap: 10 },
   logoBox: {
-    width: 52,
-    height: 52,
-    borderRadius: 16,
+    width: 44,
+    height: 44,
+    borderRadius: 12,
     display: "grid",
     placeItems: "center",
-    background: "rgba(20,184,166,0.14)",
-    border: "1px solid rgba(20,184,166,0.18)",
+    background: "rgba(20,184,166,0.10)",
+    border: "1px solid rgba(20,184,166,0.14)",
   },
-  title: { fontSize: 30, fontWeight: 800, lineHeight: 1.1 },
-  subtitle: { color: "#64748b", marginTop: 3, fontWeight: 600 },
+  title: { fontSize: 22, fontWeight: 700, lineHeight: 1.2, color: "#0f172a" },
+  subtitle: { color: "#64748b", fontSize: 13, marginTop: 2, fontWeight: 500 },
 
   datePill: {
     display: "flex",
     alignItems: "center",
-    gap: 10,
-    padding: "10px 14px",
-    borderRadius: 12,
+    gap: 8,
+    padding: "6px 12px",
+    borderRadius: 10,
     background: "rgba(255,255,255,0.9)",
-    border: "1px solid rgba(15,23,42,0.10)",
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
-    fontWeight: 700,
-    color: "#0f172a",
+    border: "1px solid rgba(15,23,42,0.06)",
+    boxShadow: "0 4px 12px rgba(0,0,0,0.03)",
+    fontWeight: 500,
+    fontSize: 12,
+    color: "#334155",
     whiteSpace: "nowrap",
   },
   dateIcon: {
-    width: 28,
-    height: 28,
+    width: 24,
+    height: 24,
     display: "grid",
     placeItems: "center",
-    borderRadius: 10,
-    background: "rgba(37,99,235,0.10)",
+    borderRadius: 8,
+    background: "rgba(37,99,235,0.08)",
   },
 
   alert: {
     display: "flex",
     gap: 10,
     alignItems: "center",
-    background: "rgba(254, 226, 226, 0.85)",
-    border: "1px solid rgba(239, 68, 68, 0.25)",
-    color: "#7f1d1d",
-    padding: 12,
-    borderRadius: 14,
-    marginBottom: 14,
-    fontWeight: 700,
+    background: "rgba(254, 226, 226, 0.80)",
+    border: "1px solid rgba(239, 68, 68, 0.15)",
+    color: "#991b1b",
+    padding: 10,
+    borderRadius: 10,
+    marginBottom: 12,
+    fontWeight: 600,
+    fontSize: 13,
   },
 
   card: {
-    background: "rgba(255,255,255,0.92)",
-    borderRadius: 18,
-    border: "1px solid rgba(15,23,42,0.08)",
-    padding: 18,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
+    background: "rgba(255,255,255,0.95)",
+    borderRadius: 14,
+    border: "1px solid rgba(15,23,42,0.06)",
+    padding: 16,
+    boxShadow: "0 4px 20px rgba(0,0,0,0.03)",
   },
   cardHeader: {
     display: "flex",
     alignItems: "center",
-    gap: 12,
-    marginBottom: 14,
+    gap: 10,
+    marginBottom: 12,
   },
   cardIconSoft: {
-    width: 40,
-    height: 40,
-    borderRadius: 14,
+    width: 32,
+    height: 32,
+    borderRadius: 10,
     display: "grid",
     placeItems: "center",
-    background: "rgba(16,185,129,0.12)",
-    border: "1px solid rgba(16,185,129,0.16)",
-    fontWeight: 900,
+    background: "rgba(16,185,129,0.08)",
+    border: "1px solid rgba(16,185,129,0.12)",
+    fontWeight: 700,
     color: "#0f766e",
+    fontSize: 16,
   },
-  cardHeaderText: { fontSize: 22, fontWeight: 800 },
+  cardHeaderText: { fontSize: 16, fontWeight: 600, color: "#0f172a" },
 
-  label: { fontSize: 13, fontWeight: 800, color: "#0f172a" },
+  label: { fontSize: 12, fontWeight: 500, color: "#475569" },
   input: {
     width: "100%",
-    padding: "12px 12px",
-    borderRadius: 12,
-    border: "1px solid rgba(148,163,184,0.55)",
-    background: "rgba(255,255,255,0.92)",
+    padding: "8px 12px",
+    borderRadius: 8,
+    border: "1px solid rgba(148,163,184,0.40)",
+    background: "rgba(255,255,255,0.95)",
     outline: "none",
-    fontWeight: 600,
+    fontWeight: 500,
+    fontSize: 13,
+    color: "#0f172a",
   },
   formButtonWrap: { display: "flex", alignItems: "flex-end" },
   primaryBtn: {
     width: "100%",
-    padding: "12px 14px",
-    borderRadius: 12,
+    padding: "8px 14px",
+    borderRadius: 8,
     border: "none",
     cursor: "pointer",
-    fontWeight: 900,
+    fontWeight: 600,
+    fontSize: 13,
     color: "white",
     background: "#0F8F7A",
-    boxShadow: "0 14px 30px rgba(15, 143, 122, 0.25)",
+    boxShadow: "0 4px 12px rgba(15, 143, 122, 0.15)",
+    transition: "all 0.2s ease",
   },
-  formMsg: { marginTop: 12, fontWeight: 800, color: "#0f766e" },
+  formMsg: { marginTop: 10, fontWeight: 600, fontSize: 12, color: "#0f766e" },
 
   revenueCard: {
-    marginTop: 16,
-    background: "rgba(255,255,255,0.92)",
-    borderRadius: 18,
-    border: "1px solid rgba(15,23,42,0.08)",
-    padding: 18,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
+    marginTop: 14,
+    background: "rgba(255,255,255,0.95)",
+    borderRadius: 14,
+    border: "1px solid rgba(15,23,42,0.06)",
+    padding: 14,
+    boxShadow: "0 4px 20px rgba(0,0,0,0.03)",
     display: "flex",
     alignItems: "center",
     justifyContent: "space-between",
     gap: 14,
   },
-  revenueLeft: { display: "flex", alignItems: "center", gap: 14 },
+  revenueLeft: { display: "flex", alignItems: "center", gap: 12 },
   revIcon: {
-    width: 52,
-    height: 52,
-    borderRadius: 18,
+    width: 44,
+    height: 44,
+    borderRadius: 12,
     display: "grid",
     placeItems: "center",
-    background: "rgba(37,99,235,0.10)",
-    border: "1px solid rgba(37,99,235,0.16)",
-    fontSize: 22,
+    background: "rgba(37,99,235,0.08)",
+    border: "1px solid rgba(37,99,235,0.12)",
+    fontSize: 18,
   },
-  revLabel: { fontWeight: 900, fontSize: 18 },
-  revValue: { fontWeight: 950, fontSize: 44, letterSpacing: -1 },
-  revHint: { color: "#64748b", fontWeight: 700, marginTop: 6 },
+  revLabel: { fontWeight: 500, fontSize: 13, color: "#475569" },
+  revValue: { fontWeight: 700, fontSize: 28, color: "#0f172a", letterSpacing: "-0.5px", marginTop: 2 },
+  revHint: { color: "#64748b", fontWeight: 500, fontSize: 11, marginTop: 4 },
   revBadge: {
-    padding: "10px 14px",
+    padding: "6px 12px",
     borderRadius: 999,
-    fontWeight: 900,
+    fontWeight: 600,
+    fontSize: 12,
     color: "#0f766e",
-    background: "rgba(16,185,129,0.12)",
-    border: "1px solid rgba(16,185,129,0.18)",
+    background: "rgba(16,185,129,0.08)",
+    border: "1px solid rgba(16,185,129,0.12)",
     whiteSpace: "nowrap",
   },
 
   chartCard: {
-    background: "rgba(255,255,255,0.92)",
-    borderRadius: 18,
-    border: "1px solid rgba(15,23,42,0.08)",
-    padding: 16,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
+    background: "rgba(255,255,255,0.95)",
+    borderRadius: 14,
+    border: "1px solid rgba(15,23,42,0.06)",
+    padding: 14,
+    boxShadow: "0 4px 20px rgba(0,0,0,0.03)",
   },
   chartTitleRow: {
     display: "flex",
     alignItems: "center",
-    gap: 10,
-    marginBottom: 10,
+    gap: 8,
+    marginBottom: 8,
   },
   smallIconBox: {
-    width: 36,
-    height: 36,
-    borderRadius: 14,
+    width: 28,
+    height: 28,
+    borderRadius: 8,
     display: "grid",
     placeItems: "center",
-    background: "rgba(99,102,241,0.10)",
-    border: "1px solid rgba(99,102,241,0.14)",
+    background: "rgba(99,102,241,0.08)",
+    border: "1px solid rgba(99,102,241,0.12)",
+    fontSize: 14,
   },
-  chartTitle: { fontSize: 20, fontWeight: 900 },
-  empty: { color: "#64748b", fontWeight: 700, padding: 10 },
+  chartTitle: { fontSize: 15, fontWeight: 600, color: "#0f172a" },
+  empty: { color: "#64748b", fontWeight: 500, fontSize: 12, padding: 8 },
   mono: {
-    marginTop: 8,
+    marginTop: 6,
     fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas",
-    fontSize: 12,
+    fontSize: 11,
     color: "#0f172a",
   },
 
   tableCard: {
-    background: "rgba(255,255,255,0.92)",
-    borderRadius: 18,
-    border: "1px solid rgba(15,23,42,0.08)",
-    padding: 16,
-    boxShadow: "0 10px 30px rgba(0,0,0,0.06)",
+    background: "rgba(255,255,255,0.95)",
+    borderRadius: 14,
+    border: "1px solid rgba(15,23,42,0.06)",
+    padding: 14,
+    boxShadow: "0 4px 20px rgba(0,0,0,0.03)",
   },
-  tableTitle: { fontSize: 18, fontWeight: 950, marginBottom: 10 },
+  tableTitle: { fontSize: 14, fontWeight: 600, color: "#0f172a", marginBottom: 8 },
   table: { width: "100%", borderCollapse: "collapse" },
   thLeft: {
     textAlign: "left",
-    fontSize: 12,
+    fontSize: 11,
     color: "#64748b",
-    padding: "10px 8px",
-    borderBottom: "1px solid rgba(148,163,184,0.35)",
+    padding: "8px 6px",
+    borderBottom: "1px solid rgba(148,163,184,0.20)",
+    fontWeight: 600,
   },
   thRight: {
     textAlign: "right",
-    fontSize: 12,
+    fontSize: 11,
     color: "#64748b",
-    padding: "10px 8px",
-    borderBottom: "1px solid rgba(148,163,184,0.35)",
+    padding: "8px 6px",
+    borderBottom: "1px solid rgba(148,163,184,0.20)",
+    fontWeight: 600,
   },
   tdLeft: {
-    padding: "10px 8px",
-    borderBottom: "1px solid rgba(148,163,184,0.22)",
-    fontWeight: 700,
+    padding: "8px 6px",
+    borderBottom: "1px solid rgba(148,163,184,0.10)",
+    fontWeight: 500,
+    fontSize: 13,
   },
   tdRight: {
-    padding: "10px 8px",
-    borderBottom: "1px solid rgba(148,163,184,0.22)",
+    padding: "8px 6px",
+    borderBottom: "1px solid rgba(148,163,184,0.10)",
     textAlign: "right",
-    fontWeight: 900,
+    fontWeight: 600,
+    fontSize: 13,
+    color: "#0f172a",
   },
-  noData: { padding: 12, color: "#64748b", fontWeight: 700 },
+  noData: { padding: 10, color: "#64748b", fontWeight: 500, fontSize: 12, textAlign: "center" },
 
   footerNote: {
-    marginTop: 14,
+    marginTop: 12,
     color: "#64748b",
-    fontSize: 12,
-    fontWeight: 700,
+    fontSize: 11,
+    fontWeight: 500,
   },
 
   sidebar: {
-    borderRadius: 24,
-    padding: 18,
-    border: "1px solid rgba(148,163,184,0.22)",
+    borderRadius: 16,
+    padding: 16,
+    border: "1px solid rgba(148,163,184,0.12)",
     background:
-      "radial-gradient(1200px 500px at 20% 0%, rgba(16,185,129,0.14), transparent 55%), linear-gradient(180deg, rgba(2,6,23,0.92), rgba(2,6,23,0.86))",
+      "radial-gradient(1200px 500px at 20% 0%, rgba(16,184,166,0.10), transparent 50%), linear-gradient(180deg, rgba(15,23,42,0.95), rgba(15,23,42,0.90))",
     color: "white",
-    boxShadow: "0 18px 60px rgba(0,0,0,0.22)",
-    backdropFilter: "blur(10px)",
+    boxShadow: "0 10px 40px rgba(0,0,0,0.15)",
+    backdropFilter: "blur(6px)",
   },
   sidebarHeader: {
     display: "flex",
     alignItems: "center",
-    gap: 12,
-    marginBottom: 14,
+    gap: 10,
+    marginBottom: 12,
   },
   sidebarPulse: {
-    width: 44,
-    height: 44,
-    borderRadius: 16,
+    width: 32,
+    height: 32,
+    borderRadius: 10,
     display: "grid",
     placeItems: "center",
-    background: "rgba(16,185,129,0.14)",
-    border: "1px solid rgba(16,185,129,0.22)",
+    background: "rgba(16,185,129,0.10)",
+    border: "1px solid rgba(16,185,129,0.18)",
     color: "#34d399",
-    fontWeight: 900,
-  },
-  sidebarTitle: { fontSize: 24, fontWeight: 950 },
-  sidebarSub: {
-    color: "rgba(226,232,240,0.72)",
     fontWeight: 700,
+    fontSize: 14,
+  },
+  sidebarTitle: { fontSize: 18, fontWeight: 700, color: "white" },
+  sidebarSub: {
+    color: "rgba(226,232,240,0.65)",
+    fontWeight: 500,
+    fontSize: 12,
     marginTop: 2,
   },
 
   sideCard: {
-    marginTop: 14,
-    padding: 16,
-    borderRadius: 18,
-    background: "rgba(15, 23, 42, 0.55)",
-    border: "1px solid rgba(148,163,184,0.18)",
-    boxShadow: "inset 0 1px 0 rgba(255,255,255,0.06)",
+    marginTop: 10,
+    padding: 12,
+    borderRadius: 12,
+    background: "rgba(30, 41, 59, 0.60)",
+    border: "1px solid rgba(148,163,184,0.12)",
   },
   sideIcon: {
-    width: 44,
-    height: 44,
-    borderRadius: 16,
+    width: 32,
+    height: 32,
+    borderRadius: 10,
     display: "grid",
     placeItems: "center",
-    background: "rgba(148,163,184,0.10)",
-    border: "1px solid rgba(148,163,184,0.16)",
-    marginBottom: 12,
+    background: "rgba(148,163,184,0.08)",
+    border: "1px solid rgba(148,163,184,0.12)",
+    marginBottom: 8,
+    fontSize: 14,
   },
-  sideLabel: { color: "rgba(226,232,240,0.72)", fontWeight: 800 },
-  sideValue: { fontSize: 34, fontWeight: 950, marginTop: 8 },
+  sideLabel: { color: "rgba(226,232,240,0.65)", fontWeight: 500, fontSize: 12 },
+  sideValue: { fontSize: 20, fontWeight: 700, marginTop: 4, color: "white" },
   sidebarHint: {
-    marginTop: 14,
-    color: "rgba(226,232,240,0.62)",
-    fontWeight: 700,
-    fontSize: 12,
+    marginTop: 12,
+    color: "rgba(226,232,240,0.55)",
+    fontWeight: 500,
+    fontSize: 11,
   },
-};
+};;
